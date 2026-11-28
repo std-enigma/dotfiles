@@ -1,0 +1,2 @@
+-- Environment variables
+-- See https://wiki.hypr.land/configuring/core/environment-variables/

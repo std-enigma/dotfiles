@@ -1,0 +1,2 @@
+-- Window and layer rules
+-- See https://wiki.hypr.land/configuring/core/rules/
