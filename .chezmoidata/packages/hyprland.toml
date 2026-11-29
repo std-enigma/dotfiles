@@ -9,6 +9,6 @@ pacman = [
   "qt5-wayland", "qt6-wayland",
   "brightnessctl", "grim", "slurp", "cliphist",
   "networkmanager", "bluez", "bluez-utils",
-  "dolphin", "gvfs",
+  "dolphin", "ark", "gvfs",
 ]
 aur = []

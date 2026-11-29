@@ -4,7 +4,7 @@
 local vars = require("modules.variables")
 
 local mainMod = vars.mainMod
-local noctCall = "noctalia msg "
+local ipc = "noctalia msg "
 
 -- TODO: Add screencapture keybinds as well
 -- TODO: Add colorpicker keybinds as well
@@ -22,47 +22,35 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(vars.browser), { desc = "Open browser
 --------------------
 
 -- Launchers and panels
-hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"), { desc = "Open app launcher" })
-hl.bind(
-	mainMod .. " + PERIOD",
-	hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher /emo"),
-	{ desc = "Open emoji picker" }
-)
-hl.bind(
-	mainMod .. " + SHIFT + T",
-	hl.dsp.exec_cmd(noctCall .. "panel-toggle wallpaper"),
-	{ desc = "Open wallpaper picker" }
-)
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"), { desc = "Open app launcher" })
+hl.bind(mainMod .. " + PERIOD", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher /emo"), { desc = "Open emoji picker" })
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(ipc .. "panel-toggle wallpaper"), { desc = "Open wallpaper picker" })
 
 -- Window switcher
-hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd(noctCall .. "window-switcher"), { desc = "Window switcher" })
+hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd(ipc .. "window-switcher"), { desc = "Window switcher" })
 
 -- Control center and notifications
-hl.bind(
-	mainMod .. " + C",
-	hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"),
-	{ desc = "Toggle control center" }
-)
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"), { desc = "Toggle control center" })
 hl.bind(
 	mainMod .. " + N",
-	hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center notifications"),
+	hl.dsp.exec_cmd(ipc .. "panel-toggle control-center notifications"),
 	{ desc = "Toggle notifications" }
 )
 hl.bind(
 	"CONTROL + SHIFT + ESCAPE",
-	hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center system"),
+	hl.dsp.exec_cmd(ipc .. "panel-toggle control-center system"),
 	{ desc = "Open system monitor" }
 )
 
 -- Clipboard
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(noctCall .. "panel-toggle clipboard"), { desc = "Toggle clipboard history" })
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(ipc .. "panel-toggle clipboard"), { desc = "Toggle clipboard history" })
 
 -- Session
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(noctCall .. "session lock"), { desc = "Lock session" })
-hl.bind("CONTROL + ALT + DELETE", hl.dsp.exec_cmd(noctCall .. "panel-toggle session"), { desc = "Open session menu" })
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(ipc .. "session lock"), { desc = "Lock session" })
+hl.bind("CONTROL + ALT + DELETE", hl.dsp.exec_cmd(ipc .. "panel-toggle session"), { desc = "Open session menu" })
 
 -- Settings
-hl.bind(mainMod .. " + COMMA", hl.dsp.exec_cmd(noctCall .. "settings-toggle"), { desc = "Open settings" })
+hl.bind(mainMod .. " + COMMA", hl.dsp.exec_cmd(ipc .. "settings-toggle"), { desc = "Open settings" })
 
 -------------------------
 ---- WINDOW HANDLING ----
@@ -259,40 +247,40 @@ hl.bind(
 -- Volume and LCD brightness
 hl.bind(
 	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd(noctCall .. "volume-up"),
+	hl.dsp.exec_cmd(ipc .. "volume-up"),
 	{ locked = true, repeating = true, desc = "Volume up" }
 )
 hl.bind(
 	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd(noctCall .. "volume-down"),
+	hl.dsp.exec_cmd(ipc .. "volume-down"),
 	{ locked = true, repeating = true, desc = "Volume down" }
 )
 hl.bind(
 	"XF86AudioMute",
-	hl.dsp.exec_cmd(noctCall .. "volume-mute"),
+	hl.dsp.exec_cmd(ipc .. "volume-mute"),
 	{ locked = true, repeating = true, desc = "Mute audio" }
 )
 hl.bind(
 	"XF86AudioMicMute",
-	hl.dsp.exec_cmd(noctCall .. "mic-mute"),
+	hl.dsp.exec_cmd(ipc .. "mic-mute"),
 	{ locked = true, repeating = true, desc = "Mute microphone" }
 )
 hl.bind(
 	"XF86MonBrightnessUp",
-	hl.dsp.exec_cmd(noctCall .. "brightness-up"),
+	hl.dsp.exec_cmd(ipc .. "brightness-up"),
 	{ locked = true, repeating = true, desc = "Brightness up" }
 )
 hl.bind(
 	"XF86MonBrightnessDown",
-	hl.dsp.exec_cmd(noctCall .. "brightness-down"),
+	hl.dsp.exec_cmd(ipc .. "brightness-down"),
 	{ locked = true, repeating = true, desc = "Brightness down" }
 )
 
 -- Media playback (requires playerctl)
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd(noctCall .. "media next"), { locked = true, desc = "Next track" })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd(noctCall .. "media toggle"), { locked = true, desc = "Play/pause media" })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd(noctCall .. "media toggle"), { locked = true, desc = "Play/pause media" })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd(noctCall .. "media previous"), { locked = true, desc = "Previous track" })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd(ipc .. "media next"), { locked = true, desc = "Next track" })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd(ipc .. "media toggle"), { locked = true, desc = "Play/pause media" })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd(ipc .. "media toggle"), { locked = true, desc = "Play/pause media" })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd(ipc .. "media previous"), { locked = true, desc = "Previous track" })
 
 -- Cycle keyboard layouts
 hl.bind(
