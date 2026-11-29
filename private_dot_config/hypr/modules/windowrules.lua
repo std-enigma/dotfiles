@@ -25,6 +25,15 @@ hl.window_rule({
 	size = { "monitor_w*0.70", "monitor_h*0.70" },
 })
 
+-- Ark Archive Manager
+-- Forces Ark to a specific, manageable size so it doesn't take up
+-- unnecessary space when extracting or inspecting compressed files.
+hl.window_rule({
+	match = { class = "^(org\\.kde\\.ark)$" },
+	float = true,
+	size = { "max(monitor_w, monitor_h)*0.40", "min(monitor_w, monitor_h)*0.40" },
+})
+
 -- Custom sizing and behavior for the Dolphin file manager.
 -- Forces the main window to float with a specific proportional size.
 -- The 'negative' title filter ensures that utility dialogs (like file
