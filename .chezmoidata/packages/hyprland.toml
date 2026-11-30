@@ -7,8 +7,11 @@ pacman = [
   "noctalia", "noctalia-greeter", "greetd",
   "pipewire", "wireplumber", "pipewire-pulse",
   "qt5-wayland", "qt6-wayland",
+  "nwg-look",
   "brightnessctl", "grim", "slurp", "cliphist",
   "networkmanager", "bluez", "bluez-utils",
   "dolphin", "ark", "gvfs",
 ]
-aur = []
+aur = [
+  "qt6ct-kde",
+]
