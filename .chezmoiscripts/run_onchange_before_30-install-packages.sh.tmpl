@@ -5,8 +5,7 @@
 {{- range .gpus -}}
 {{-   $tables = append $tables (index $.packages.gpu .) -}}
 {{- end -}}
-{{- if .hyprland -}}{{- $tables = append $tables .packages.hyprland -}}{{- end -}}
-{{- if .cosmic -}}{{- $tables = append $tables .packages.cosmic -}}{{- end -}}
+{{- if .umbriel -}}{{- $tables = append $tables .packages.umbriel -}}{{- end -}}
 {{- if .flatpak -}}{{- $tables = append $tables .packages.flatpak -}}{{- end -}}
 
 {{- $devTables := list -}}

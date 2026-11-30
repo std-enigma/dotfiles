@@ -1,8 +1,9 @@
 {{- if not .isWSL -}}
 #!/bin/bash
 set -euo pipefail
-{{ if or .hyprland .cosmic }}
-# Noctalia greeter: greetd must launch noctalia-greeter-session (not the greeter binary)
+{{ if .umbriel }}
+# Noctalia greeter: greetd must launch noctalia-greeter-session (not the greeter binary).
+# The pinned --session umbriel drops the session picker; remove it to offer a choice.
 if ! grep -qs 'noctalia-greeter-session' /etc/greetd/config.toml; then
   sudo install -d /etc/greetd
   sudo tee /etc/greetd/config.toml >/dev/null <<'EOF'
@@ -10,7 +11,7 @@ if ! grep -qs 'noctalia-greeter-session' /etc/greetd/config.toml; then
 vt = 1
 
 [default_session]
-command = "/usr/bin/noctalia-greeter-session"
+command = "/usr/bin/noctalia-greeter-session -- --session umbriel"
 user = "greeter"
 EOF
 fi
@@ -20,7 +21,7 @@ sudo systemctl enable greetd.service \
   || echo "!! Could not enable greetd (another display manager enabled?). Disable it, then: sudo systemctl enable greetd"
 sudo systemctl enable NetworkManager.service
 {{ end }}
-{{- if or .hyprland .cosmic }}
+{{- if .umbriel }}
 sudo systemctl enable bluetooth.service
 {{ end }}
 {{- if has "work" .profiles }}

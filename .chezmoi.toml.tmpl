@@ -11,16 +11,14 @@
 {{- $profiles := concat (list "minimal") $extraProfiles -}}
 
 {{- $gpus := list -}}
-{{- $hyprland := false -}}
-{{- $cosmic := false -}}
+{{- $umbriel := false -}}
 {{- $flatpak := false -}}
 {{- if $isWSL -}}
 {{-   $profiles = without $profiles "gaming" -}}
 {{- else -}}
 {{-   $gpus = promptMultichoiceOnce . "gpus" "GPU drivers (none is fine)" (list "intel" "amd" "nvidia") (list) -}}
 {{-   if or (has "gaming" $profiles) (has "work" $profiles) -}}
-{{-     $hyprland = promptBoolOnce . "hyprland" "Install Hyprland + Noctalia + Noctalia greeter" true -}}
-{{-     $cosmic = promptBoolOnce . "cosmic" "Install COSMIC desktop (secondary)" false -}}
+{{-     $umbriel = promptBoolOnce . "umbriel" "Install Umbriel + Noctalia + Noctalia greeter" true -}}
 {{-   end -}}
 {{-   $flatpak = promptBoolOnce . "flatpak" "Install Flatpak (with Flathub)" false -}}
 {{- end -}}
@@ -37,7 +35,6 @@
     gpus = {{ $gpus | toJson }}
     isWSL = {{ $isWSL }}
     profiles = {{ $profiles | toJson }}
-    hyprland = {{ $hyprland }}
-    cosmic = {{ $cosmic }}
+    umbriel = {{ $umbriel }}
     flatpak = {{ $flatpak }}
     gui = {{ not $isWSL }}

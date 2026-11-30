@@ -1,0 +1,17 @@
+# NVIDIA session variables rendered from chezmoi's `gpus` data.
+# systemd --user reads this directory at manager startup, and start-umbriel
+# imports the login environment into the same manager, so both launch paths
+# see these values.
+{{- if has "nvidia" .gpus }}
+
+{{- if or (has "intel" .gpus) (has "amd" .gpus) }}
+# Hybrid system: keep NVIDIA available for PRIME render offload.
+__NV_PRIME_RENDER_OFFLOAD=1
+__GLX_VENDOR_LIBRARY_NAME=nvidia
+__VK_LAYER_NV_optimus=NVIDIA_only
+{{- else }}
+# NVIDIA-only.
+LIBVA_DRIVER_NAME=nvidia
+__GLX_VENDOR_LIBRARY_NAME=nvidia
+{{- end }}
+{{- end }}

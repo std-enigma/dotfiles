@@ -1,0 +1,24 @@
+# Umbriel is a wlroots compositor with its own systemd user session, so the
+# Hyprland-only helpers (uwsm, hyprlock, hypridle, hyprpolkitagent, hyprcursor)
+# are not needed. Noctalia v5 provides the bar, launcher, notifications, lock,
+# OSD and the polkit agent.
+[packages.umbriel]
+pacman = [
+  "noctalia", "noctalia-greeter", "greetd",
+  "xdg-desktop-portal-gtk",
+  "gnome-keyring",
+  "pipewire", "wireplumber", "pipewire-pulse",
+  "qt5-wayland", "qt6-wayland",
+  "nwg-look",
+  "brightnessctl", "grim", "slurp", "cliphist",
+  "networkmanager", "bluez", "bluez-utils",
+  "ark", "gvfs",
+]
+# umbriel and its portal backend live in the CachyOS repos and in the AUR
+# otherwise; paru resolves whichever exists. The portal backend must match the
+# compositor, so it moves with it.
+aur = [
+  "umbriel", "xdg-desktop-portal-umbriel",
+  "luciole-git",
+  "qt6ct-kde",
+]

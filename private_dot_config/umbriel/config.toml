@@ -1,0 +1,28 @@
+# Umbriel configuration entry point
+#
+# Copy this file to ~/.config/umbriel/config.toml. Most changes apply when the
+# file is saved. Check edits with `umbriel config validate`.
+#
+# Complete reference: https://docs.noctalia.dev/umbriel/
+#
+# Each section lives in its own file under modules/. Include order is the load
+# order, and window and layer rules combine in the order they are read, so keep
+# rules.toml last unless you know why you are moving it.
+# Commented settings in the modules are examples, not built-in defaults.
+
+[include]
+files = [
+	"modules/general.toml",
+	"modules/outputs.toml",
+	"modules/appearance.toml",
+	"modules/effects.toml",
+	"modules/input.toml",
+	"modules/keybinds.toml",
+	"modules/layout.toml",
+	"modules/overview.toml",
+	"modules/rules.toml",
+]
+
+# Optional includes may be missing without invalidating the configuration.
+[include.optional]
+files = []
