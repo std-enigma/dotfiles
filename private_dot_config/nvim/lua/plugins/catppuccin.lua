@@ -3,6 +3,7 @@ return {
 	"catppuccin",
 	opts = {
 		transparent_background = not vim.g.neovide,
+		float = { transparent = not vim.g.neovide },
 		term_colors = true,
 
 		-- Elegant syntax styling: gives distinct hierarchy without visual clutter
