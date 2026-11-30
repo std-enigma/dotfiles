@@ -1,7 +1,6 @@
 [packages.work]
 # Developer tools that also make sense in a terminal/WSL
 pacman = [
-  "neovim",
   "docker", "docker-compose", "docker-buildx", "lazydocker",
   "kubectl", "k9s",
 ]

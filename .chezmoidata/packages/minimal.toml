@@ -3,7 +3,7 @@
 pacman = [
   "openssh", "rsync", "curl", "unzip", "man-db", "sudo",
   "zsh", "starship", "tmux", "xdg-user-dirs",
-  "yazi", "helix",
+  "yazi", "nvim",
   "kitty-terminfo",
   "ripgrep", "fd", "fzf", "bat", "eza", "zoxide", "jq", "htop",
   "git-delta", "lazygit", "github-cli",
