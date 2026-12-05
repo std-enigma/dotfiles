@@ -17,4 +17,3 @@ autostart = ["noctalia"]
 # confirmation. Disable that protection only if immediate keybind changes are
 # preferred.
 # https://docs.noctalia.dev/umbriel/configuration/#screencast
-
