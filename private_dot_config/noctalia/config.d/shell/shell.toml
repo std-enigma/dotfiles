@@ -11,10 +11,14 @@ password_style = "random"
 polkit_agent = true
 settings_window_translucent = true
 umbriel_audio_provider_enabled = true
+umbriel_overview_type_to_launch_enabled = true
 avatar_path = "$XDG_PICTURES_DIR/avatar.png"
 
 [shell.animation]
 speed = 1.25
+
+[shell.greeter_sync]
+auto_sync = true
 
 [shell.keyboard_layout.custom_labels]
 "Persian (Windows)" = "FA"
