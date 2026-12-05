@@ -25,4 +25,4 @@ files = [
 
 # Optional includes may be missing without invalidating the configuration.
 [include.optional]
-files = []
+files = ["noctalia.toml"]

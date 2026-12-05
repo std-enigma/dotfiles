@@ -3,19 +3,6 @@
 
 [general]
 autostart = ["noctalia"]
-# xwayland = false
-# Sharp X11 apps and games on scaled outputs; they see physical resolutions.
-# xwayland_native_resolution = true
-# Umbriel announces the X11 interface scale and cursor theme through XSETTINGS.
-# Turn this off to run your own manager, such as xsettingsd.
-# xwayland_xsettings = false
-# Select the monitor X11 games use as primary, using a connector or monitor identity from `umbriel outputs`.
-# xwayland_primary_output = "DP-1"
-# NVIDIA outputs without explicit synchronization wait for GPU rendering by default.
-# Disable this workaround if it causes stuttering or frame drops.
-# nvidia_sync_workaround = false
-# Modal dialogs hang on their parent window and follow it. Turn this off to keep them ordinary windows.
-# attach_modal_dialogs = false
 
 # ------------------------------------------------------------------------------
 # Lid events
@@ -24,10 +11,6 @@ autostart = ["noctalia"]
 # `umbriel outputs`.
 # https://docs.noctalia.dev/umbriel/configuration/#events
 
-# [events]
-# lid_close = "umbriel msg output-disable eDP-1"
-# lid_open = "umbriel msg output-enable eDP-1"
-
 # ------------------------------------------------------------------------------
 # Screencast
 # By default, the first target-changing action during an active share asks for
@@ -35,5 +18,3 @@ autostart = ["noctalia"]
 # preferred.
 # https://docs.noctalia.dev/umbriel/configuration/#screencast
 
-# [screencast]
-# disable_dynamic_confirmation = true
