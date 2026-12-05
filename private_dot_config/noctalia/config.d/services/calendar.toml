@@ -1,0 +1,8 @@
+# ── Calendar ──────────────────────────────────────────────────────────────────
+# [calendar] · [calendar.reminders]
+#
+# Event source, deduplication, date/time formats, and reminder lead times.
+
+[calendar]
+enabled = true
+dedupe_events = true # merge an event that appears in more than one calendar into one entry

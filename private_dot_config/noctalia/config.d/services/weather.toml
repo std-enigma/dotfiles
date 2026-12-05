@@ -1,0 +1,7 @@
+# ── Weather ───────────────────────────────────────────────────────────────────
+# [weather]
+#
+# Weather provider toggles and refresh rate. Coordinates come from location.toml.
+
+[weather]
+enabled = true

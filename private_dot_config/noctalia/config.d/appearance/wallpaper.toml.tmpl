@@ -1,0 +1,14 @@
+# ── Wallpaper ─────────────────────────────────────────────────────────────────
+# [wallpaper] · [wallpaper.default] · [wallpaper.automation]
+#
+# Fill mode, transition effects, monitor directories, and rotation automation.
+
+[wallpaper]
+directory_dark = "/home/nocternea/Pictures/Wallpapers/{{ index .theme | title }}/Dark"
+directory_light = "/home/nocternea/Pictures/Wallpapers/{{ index .theme | title }}/Light"
+
+[wallpaper.automation]
+enabled = true
+interval_seconds = 5400
+pause_on_fullscreen = true
+recursive = true

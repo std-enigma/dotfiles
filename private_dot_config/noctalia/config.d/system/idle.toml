@@ -1,0 +1,17 @@
+# ── Idle ──────────────────────────────────────────────────────────────────────
+# [idle] · [idle.behavior.*]
+#
+# Idle timeout actions (lock, screen off) and the optional pre-action fade.
+
+[idle.behavior.lock]
+enabled = true
+timeout = 600.0
+
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 900.0
+
+[idle.behavior.lock-and-suspend]
+enabled = true
+timeout = 1800.0

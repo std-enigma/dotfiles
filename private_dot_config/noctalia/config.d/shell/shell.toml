@@ -1,0 +1,64 @@
+# ── Shell core ────────────────────────────────────────────────────────────────
+# [accessibility] · [shell] · [shell.screenshot] · [shell.privacy]
+# [shell.animation] · [shell.shadow] · [shell.panel]
+#
+# Global scale, fonts, clipboard, IPC/telemetry toggles, screenshot behavior,
+# privacy-indicator filters, animations, shadows, and floating-panel chrome.
+
+[shell]
+corner_radius_scale = 1.25
+password_style = "random"
+polkit_agent = true
+settings_window_translucent = true
+umbriel_audio_provider_enabled = true
+avatar_path = "$XDG_PICTURES_DIR/avatar.png"
+
+[shell.animation]
+speed = 1.25
+
+[shell.keyboard_layout.custom_labels]
+"Persian (Windows)" = "FA"
+
+[shell.launcher]
+category_icons_only = true
+default_view = "all"
+
+[shell.panel]
+session_placement = "floating"
+session_position = "center"
+transparency_mode = "soft"
+
+[shell.screen_corners]
+enabled = true
+
+[shell.screenshot]
+directory = "$XDG_PICTURES_DIR/Screenshots/"
+
+[shell.session]
+grid = true
+grid_columns = 2
+
+[[shell.session.actions]]
+action = "lock"
+enabled = false
+
+[[shell.session.actions]]
+action = "logout"
+enabled = true
+shortcut = "1"
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+enabled = true
+shortcut = "2"
+
+[[shell.session.actions]]
+action = "reboot"
+enabled = true
+shortcut = "3"
+
+[[shell.session.actions]]
+action = "shutdown"
+enabled = true
+shortcut = "4"
+variant = "destructive"

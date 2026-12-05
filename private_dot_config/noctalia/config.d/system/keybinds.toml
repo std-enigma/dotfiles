@@ -1,0 +1,29 @@
+# ── Keybinds ──────────────────────────────────────────────────────────────────
+# [keybinds]
+#
+# Keys used by shell dialogs and pickers, as compositor-agnostic key names.
+
+[keybinds]
+# Navigation (Directional)
+up = ["Up", "K"]
+down = ["Down", "J"]
+left = ["Left", "H"]
+right = ["Right", "L"]
+
+# Editing and Selection
+select_all = []
+copy = []
+delete = []
+
+# Tab Management
+tab_previous = []
+tab_next = []
+
+# Category Management
+category_previous = []
+category_next = []
+
+# General Actions (Save, Cancel, Validate)
+save = []
+cancel = []
+validate = []

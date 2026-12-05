@@ -1,0 +1,5 @@
+# ── Bar ───────────────────────────────────────────────────────────────────────
+# [bar.main] · [bar.main.dead_zone.*] · [bar.main.monitor.*] · [widget.*]
+#
+# Bar geometry, opacity, auto-hide, widget layout, per-monitor overrides,
+# and per-widget appearance overrides.

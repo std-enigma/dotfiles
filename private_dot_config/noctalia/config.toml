@@ -1,0 +1,17 @@
+# Noctalia entry point.
+#
+# Noctalia autoloads *.toml sitting directly in this folder and supports
+# [include], so this file is just the load order. Everything real lives under
+# config.d/<area>/ — directory includes pick up every *.toml directly inside,
+# sorted by filename (non-recursive).
+
+[include]
+files = [
+  "config.d/shell/",
+  "config.d/appearance/",
+  "config.d/desktop/",
+  "config.d/panels/",
+  "config.d/services/",
+  "config.d/system/",
+  "config.d/",            # extra drop-in files, loaded last so they win on conflicts
+]

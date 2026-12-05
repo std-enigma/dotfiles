@@ -1,0 +1,5 @@
+# ── Launcher & window switcher ────────────────────────────────────────────────
+# [shell.launcher] · [shell.launcher.providers.*] · [shell.mpris] · [shell.window_switcher]
+#
+# Launcher layout, search, pinned apps, provider trigger words, media-player
+# filtering, and window-switcher appearance/ordering.

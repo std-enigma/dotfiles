@@ -1,0 +1,8 @@
+# ── Desktop widgets ───────────────────────────────────────────────────────────
+# [desktop_widgets] · [desktop_widgets.grid] · [desktop_widgets.widget.*]
+#
+# Pin widgets directly onto the desktop: stacking order, snap grid, and
+# per-widget placement taken from the config (not the Settings UI).
+
+[desktop_widgets]
+enabled = true

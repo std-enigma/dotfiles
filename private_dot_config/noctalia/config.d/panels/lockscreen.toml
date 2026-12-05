@@ -1,0 +1,13 @@
+# ── Lock screen ───────────────────────────────────────────────────────────────
+# [lockscreen] · [lockscreen_widgets*]
+#
+# Lock behavior, grace period, transition/blur/tint, per-monitor selection,
+# and widgets drawn on the lock screen.
+
+[lockscreen]
+enabled = true
+
+# Lock-screen widgets — same schema as [desktop_widgets], drawn on the lock screen.
+
+[lockscreen_widgets]
+enabled = true

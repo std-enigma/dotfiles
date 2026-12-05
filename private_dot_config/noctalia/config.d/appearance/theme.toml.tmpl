@@ -1,0 +1,24 @@
+# ── Theme & backdrop ──────────────────────────────────────────────────────────
+# [theme] · [theme.templates] · [theme.templates.user.*] · [backdrop]
+#
+# Color source (builtin/wallpaper/community), generated-template targets,
+# and the blurred backdrop layer behind translucent surfaces.
+
+[theme]
+mode = "dark"                          # dark | light | auto
+source = "builtin"                     # builtin | wallpaper | community
+builtin = "{{ index .theme | title }}" # Ayu | Catppuccin | Dracula | Eldritch | Gruvbox |
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = [
+  "gtk3",
+  "gtk4",
+  "kcolorscheme",
+  "luciole",
+  "umbriel",
+] # opt-in; list ids with: noctalia theme --list-templates
+enable_community_templates = true
+community_ids = [
+  "pywalfox",
+] # fetched from api.noctalia.dev/templates, cached locally

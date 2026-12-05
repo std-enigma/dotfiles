@@ -1,0 +1,7 @@
+# ── Location ──────────────────────────────────────────────────────────────────
+# [location]
+#
+# Single source of 'where am I': feeds weather, night light, and theme auto mode.
+
+[location]
+auto_locate = true # resolve coordinates from IP when true

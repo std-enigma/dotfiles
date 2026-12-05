@@ -1,0 +1,8 @@
+# ── Notifications ─────────────────────────────────────────────────────────────
+# [notification] · [notification.filter.*]
+#
+# Daemon behavior, toast layout, history retention, and per-application filters.
+
+[notification]
+follow_focused_output = true
+newest_on_edge = true

@@ -1,0 +1,8 @@
+# ── Bluetooth ─────────────────────────────────────────────────────────────────
+# [bluetooth]
+#
+# Auto-connect paired devices and connection notifications.
+
+[bluetooth]
+connect_when_enabled = true     # connect paired, trusted devices when Bluetooth turns on, at startup, and after resume
+connection_notifications = true # notify when a device connects or disconnects on its own, or a connect you start fails

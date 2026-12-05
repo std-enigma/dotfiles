@@ -1,0 +1,10 @@
+# ── OSD ───────────────────────────────────────────────────────────────────────
+# [osd] · [osd.kinds]
+#
+# On-screen display placement, styling, and which change events produce a popup.
+
+[osd]
+follow_focused_output = true
+orientation = "horizontal"
+position = "bottom_center"
+position_vertical = "center_right"

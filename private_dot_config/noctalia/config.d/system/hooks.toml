@@ -1,0 +1,31 @@
+# ── Hooks ─────────────────────────────────────────────────────────────────────
+# [hooks]
+#
+# Commands run on shell and session lifecycle events.
+
+[hooks]
+# Startup and session events
+started = []
+session_locked = []
+session_unlocked = []
+logging_out = []
+
+# Power events
+battery_charging = []
+battery_discharging = []
+battery_plugged = []
+battery_percentage_changed = []
+power_profile_changed = []
+shutting_down = []
+rebooting = []
+
+# Connectivity events
+bluetooth_enabled = []
+bluetooth_disabled = []
+wifi_enabled = []
+wifi_disabled = []
+
+# Appearance events
+colors_changed = []
+theme_mode_changed = []
+wallpaper_changed = []
