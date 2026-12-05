@@ -27,6 +27,25 @@ return {
 				},
 			},
 		},
+		-- Filetype detection configuration
+		filetypes = {
+			pattern = {
+				-- 1. Matches standard extensions before .tmpl (e.g., config.json.tmpl -> json, init.lua.tmpl -> lua)
+				[".*%.(%w+)%.tmpl"] = function(path, _, ext)
+					-- Neovim's builtin filetype detection for the extension
+					return vim.filetype.match({ filename = path:gsub("%.tmpl$", "") }) or ext
+				end,
+
+				-- 2. Matches common chezmoi dotfile templates without extensions (e.g., dot_zshrc.tmpl, dot_bashrc.tmpl)
+				[".*/?dot_.*rc%.tmpl"] = function(path)
+					local base = path:match("dot_(%w+)rc%.tmpl$")
+					if base == "bash" or base == "zsh" then
+						return base
+					end
+					return "sh"
+				end,
+			},
+		},
 		-- AutoCmds configuration
 		autocmds = {
 			-- Hide the tabline when there's only one tab open
