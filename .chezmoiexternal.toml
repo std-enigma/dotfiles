@@ -1,3 +1,44 @@
+{{- if has "work" .profiles -}}
+{{- $extensions := list
+    (dict "pub" "usernamehw" "name" "errorlens")
+    (dict "pub" "eamodio" "name" "gitlens")
+    (dict "pub" "christian-kohler" "name" "path-intellisense")
+    (dict "pub" "albert" "name" "TabOut")
+    (dict "pub" "asvetliakov" "name" "vscode-neovim")
+-}}
+
+{{- if has "python" .devGroups }}
+{{-   $extensions = concat $extensions (list
+        (dict "pub" "ms-python" "name" "python")
+        (dict "pub" "ms-python" "name" "debugpy")
+        (dict "pub" "ms-python" "name" "vscode-pylance")
+        (dict "pub" "ms-python" "name" "vscode-python-envs")
+      )
+-}}
+{{- end }}
+
+{{- if has "go" .devGroups }}
+{{-   $extensions = concat $extensions (list
+        (dict "pub" "golang" "name" "Go")
+      )
+-}}
+{{- end }}
+
+{{- if has "lua" .devGroups }}
+{{-   $extensions = concat $extensions (list
+        (dict "pub" "sumneko" "name" "lua")
+      )
+-}}
+{{- end }}
+
+{{- range $extensions }}
+[".local/share/vscode-extensions/{{ .name }}.vsix"]
+type = "file"
+url = "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/{{ .pub }}/vsextensions/{{ .name }}/latest/vspackage"
+refreshPeriod = "168h"
+{{- end }}
+{{- end }}
+
 [".local/share/icons/Bibata-Modern-Ice"]
 type = "archive"
 url = {{ gitHubLatestReleaseAssetURL "ful1e5/Bibata_Cursor" "Bibata-Modern-Ice.tar.xz" | quote }}
