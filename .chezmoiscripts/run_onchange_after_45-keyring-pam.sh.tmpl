@@ -1,0 +1,40 @@
+{{- if and (not .isWSL) .umbriel -}}
+#!/bin/bash
+# Unlock gnome-keyring at login by handing it the login password through PAM.
+# greetd authenticates via /etc/pam.d/greetd, which by default never passes the
+# password to pam_gnome_keyring, so the keyring stays locked and prompts later.
+# On a fresh system the "login" keyring is created automatically on the first
+# PAM login, with the user's password. Do not launch gnome-keyring-daemon from
+# the compositor config; PAM starts it.
+set -euo pipefail
+
+pam_file=/etc/pam.d/greetd
+
+if [[ ! -f "$pam_file" ]]; then
+  echo "!! $pam_file not found; skipping keyring PAM setup"
+  exit 0
+fi
+
+if grep -q 'pam_gnome_keyring.so' "$pam_file"; then
+  echo "gnome-keyring PAM entries already present in $pam_file"
+  exit 0
+fi
+
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+
+awk '
+  { lines[NR] = $0 }
+  /^auth[[:space:]]/ { last_auth = NR }
+  END {
+    for (i = 1; i <= NR; i++) {
+      print lines[i]
+      if (i == last_auth) print "auth       optional     pam_gnome_keyring.so"
+    }
+    print "session    optional     pam_gnome_keyring.so auto_start"
+  }
+' "$pam_file" >"$tmp"
+
+sudo install -m 644 -o root -g root "$tmp" "$pam_file"
+echo "Added pam_gnome_keyring to $pam_file"
+{{- end -}}
