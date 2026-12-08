@@ -2,6 +2,7 @@
 # https://docs.noctalia.dev/umbriel/configuration/#general
 
 [general]
+show_cheatsheet = false
 autostart = ["noctalia"]
 
 # ------------------------------------------------------------------------------
