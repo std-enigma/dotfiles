@@ -5,7 +5,23 @@ return {
 	-- =========================================================================
 	-- Language Packs (LSP, Treesitter, Linters/Formatters)
 	-- =========================================================================
+{{- if has "lua" .devGroups }}
+
+	-- Lua
 	{ import = "astrocommunity.pack.lua" },
+{{- end }}
+{{- if has "go" .devGroups }}
+
+	-- Go
+	{ import = "astrocommunity.pack.go" },
+{{- end }}
+{{- if has "python" .devGroups }}
+
+	-- Python
+	{ import = "astrocommunity.pack.python.base" },
+	{ import = "astrocommunity.pack.python.basedpyright" },
+	{ import = "astrocommunity.pack.python.ruff" },
+{{- end }}
 
 	-- =========================================================================
 	-- Editing & Text Objects (High-Leverage Motions)
