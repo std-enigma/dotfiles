@@ -1,0 +1,29 @@
+# Outputs
+# Outputs are machine-specific. Run `umbriel outputs` to find names and modes.
+# https://docs.noctalia.dev/umbriel/outputs/
+
+{{- $outputs := list -}}
+{{- if and (lookPath "umbriel") (lookPath "jq") }}
+  {{- $jqQuery := `[.[] | select(.enabled // true) | {name: (.name), best: (.modes | max_by([(.width * .height), .refresh_mhz]))} | {name: .name, width: .best.width, height: .best.height, hz: ((.best.refresh_mhz / 1000) | round)}]` }}
+  {{- $raw := output "sh" "-c" (printf "umbriel outputs --json | jq -c '%s'" $jqQuery) }}
+  {{- $outputs = fromJson $raw }}
+{{- end }}
+
+{{- if $outputs }}
+  {{- range $outputs }}
+
+[outputs.{{ .name }}]
+min_workspaces = 3
+mode = "{{ .width }}x{{ .height }}@{{ .hz }}"
+  {{- end }}
+{{- else }}
+# [output.DP-1]
+# mode = "2560x1440@144"
+# position = [0, 0]
+# scale = 1.25
+# vrr = "fullscreen"
+# hdr = "auto"
+# sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
+# color_profile = "edid" # Or a factory ICC path; with sdr_gamut = "srgb" a characterized panel describes itself to tagged clients.
+# sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
+{{- end }}
