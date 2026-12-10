@@ -1,58 +1,53 @@
-#!/bin/bash
-# Installs the VSIX files downloaded into ~/.local/share/vscode-extensions by
-# .chezmoiexternal.toml. run_onchange_ re-runs whenever the rendered list
-# below changes, i.e. when an extension is added to or removed from the
-# external.
+#!/usr/bin/env bash
+{{- if has "work" .profiles }}
 set -euo pipefail
 
-{{- range glob (joinPath .chezmoi.homeDir ".local/share/vscode-extensions/*.vsix") }}
-# {{ . | base }}
+EXTENSIONS=(
+    usernamehw.errorlens
+    eamodio.gitlens
+    christian-kohler.path-intellisense
+    albert.TabOut
+    asvetliakov.vscode-neovim
+
+{{- if has "python" .devGroups }}
+    ms-python.python
+    ms-python.debugpy
+    ms-python.vscode-pylance
+    ms-python.vscode-python-envs
 {{- end }}
 
-ext_dir="$HOME/.local/share/vscode-extensions"
+{{- if has "go" .devGroups }}
+    golang.Go
+{{- end }}
 
-if ! command -v code >/dev/null 2>&1; then
-  echo "!! code CLI not found; skipping VS Code extension install"
-  exit 0
+{{- if has "lua" .devGroups }}
+    sumneko.lua
+{{- end }}
+)
+
+if [ "${#EXTENSIONS[@]}" -eq 0 ]; then
+    exit 0
 fi
 
-if [ ! -d "$ext_dir" ]; then
-  echo "!! $ext_dir not found; nothing to install"
-  exit 0
+if ! command -v code > /dev/null 2>&1; then
+    exit 0
 fi
 
-shopt -s nullglob
-vsix_files=("$ext_dir"/*.vsix)
-shopt -u nullglob
-
-if [ "${#vsix_files[@]}" -eq 0 ]; then
-  echo "!! no VSIX files in $ext_dir; nothing to install"
-  exit 0
-fi
-
-work_dir="$(mktemp -d)"
-trap 'rm -rf "$work_dir"' EXIT
-
-echo ">> Installing ${#vsix_files[@]} VS Code extension(s) from $ext_dir"
+echo ">> Installing ${#EXTENSIONS[@]} VS Code extension(s)"
 failed=0
-for vsix in "${vsix_files[@]}"; do
-  name="$(basename "$vsix")"
-  install_path="$vsix"
-  # The marketplace serves some packages with Content-Encoding: gzip, which
-  # VS Code refuses to install ("not a zip file"). Unwrap those first.
-  if [ "$(head -c 2 "$vsix" | od -An -tx1 | tr -d ' \n')" = "1f8b" ]; then
-    install_path="$work_dir/$name"
-    gzip -dc "$vsix" >"$install_path"
-  fi
-  if code --install-extension "$install_path" --force >/dev/null; then
-    echo "   installed $name"
-  else
-    echo "!! failed to install $name"
-    failed=$((failed + 1))
-  fi
+for ext in "${EXTENSIONS[@]}"; do
+    if output=$(code --install-extension "$ext" --force 2>&1); then
+        echo "   installed $ext"
+    else
+        echo "!! failed to install $ext"
+        [ -n "$output" ] && printf '%s\n' "$output" | sed 's/^/      /'
+        failed=$((failed + 1))
+    fi
 done
 
 if [ "$failed" -ne 0 ]; then
-  echo "!! $failed extension(s) failed to install"
-  exit 1
+    echo "!! $failed extension(s) failed to install"
+    exit 1
 fi
+
+{{- end }}
