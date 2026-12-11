@@ -111,5 +111,6 @@ color = "on_surface"
 
 [widget.control-center]
 type = "control-center"
+glyph = "pacman"
 show_glyph = true
 icon_color = "on_surface_variant"
