@@ -3,3 +3,111 @@
 #
 # Bar geometry, opacity, auto-hide, widget layout, per-monitor overrides,
 # and per-widget appearance overrides.
+
+[bar.main]
+position = "top"
+thickness = 36
+reserve_space = true
+
+# --- Floating / Detached Geometry ---
+margin_edge = 10   # Floats the bar 10px down from the top edge
+margin_ends = 16   # Insets 16px from the screen sides
+widget_spacing = 8 # Crisp separation between capsule islands
+
+# --- Clean Floating Island Look ---
+background_opacity = 0.0 # Hides the outer bar strip; only capsules float
+shadow = false
+
+# --- Dynamic Capsule Shell ---
+capsule = true
+capsule_thickness = 0.82
+capsule_radius = 18.0
+
+# --- The 3 Lanes ---
+start = ["launcher", "workspaces"]
+
+center = ["media", "audio_visualizer", "clock"]
+
+end = ["sysmon", "volume", "network", "battery", "control-center"]
+
+# ==========================================
+# LEFT ISLAND (Launcher & Workspaces)
+# ==========================================
+[widget.launcher]
+type = "launcher"
+show_glyph = true
+icon_color = "primary" # Primary highlight accent
+
+[widget.workspaces]
+type = "workspaces"
+show_glyph = false
+show_labels = false
+color = "on_surface"
+
+# ==========================================
+# CENTER ISLAND (Media, Visualizer & Clock)
+# ==========================================
+[widget.media]
+type = "media"
+enabled = true
+peek = true
+peek_delay_ms = 60
+show_glyph = true
+icon_color = "primary"
+color = "on_surface"
+
+[widget.audio_visualizer]
+type = "audio_visualizer"
+enabled = true
+show_wave = true
+scale = 0.95
+width = 72
+color_1 = "secondary"
+color_2 = "primary"
+
+[widget.clock]
+type = "clock"
+show_glyph = false
+color = "secondary"
+format = "{:%H:%M • %a %b %d}"
+
+# ==========================================
+# RIGHT ISLAND (Telemetry & Controls)
+# ==========================================
+[widget.sysmon]
+type = "sysmon"
+show_glyph = true
+peek = true
+peek_delay_ms = 80
+icon_color = "tertiary"
+color = "on_surface"
+
+[widget.volume]
+type = "volume"
+show_glyph = true
+peek = true
+peek_delay_ms = 60
+glyph_position = "before"
+icon_color = "secondary"
+color = "on_surface"
+
+[widget.network]
+type = "network"
+show_glyph = true
+peek = true
+peek_delay_ms = 80
+icon_color = "primary"
+color = "on_surface"
+
+[widget.battery]
+type = "battery"
+show_glyph = true
+peek = true
+peek_delay_ms = 80
+icon_color = "tertiary"
+color = "on_surface"
+
+[widget.control-center]
+type = "control-center"
+show_glyph = true
+icon_color = "on_surface_variant"

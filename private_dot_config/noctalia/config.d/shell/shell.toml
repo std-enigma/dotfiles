@@ -27,9 +27,11 @@ category_icons_only = true
 default_view = "all"
 
 [shell.panel]
+control_center_placement = "floating"
 session_placement = "floating"
 session_position = "center"
 transparency_mode = "soft"
+open_near_click_control_center = true
 
 [shell.screen_corners]
 enabled = true
