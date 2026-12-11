@@ -12,7 +12,7 @@
 {{- if $outputs }}
   {{- range $outputs }}
 
-[outputs.{{ .name }}]
+[output.{{ .name }}]
 min_workspaces = 3
 mode = "{{ .width }}x{{ .height }}@{{ .hz }}"
   {{- end }}
