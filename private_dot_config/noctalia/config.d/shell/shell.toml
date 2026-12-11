@@ -37,7 +37,7 @@ open_near_click_control_center = true
 enabled = true
 
 [shell.screenshot]
-directory = "$XDG_PICTURES_DIR/Screenshots/"
+filename_pattern = "Screenshots/screenshot_%Y%m%d_%H%M%S"
 
 [shell.session]
 grid = true
