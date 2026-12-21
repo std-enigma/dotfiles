@@ -3,3 +3,6 @@
 #
 # Launcher layout, search, pinned apps, provider trigger words, media-player
 # filtering, and window-switcher appearance/ordering.
+
+[shell.window_switcher]
+current_workspace_only = true
