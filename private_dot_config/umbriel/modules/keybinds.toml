@@ -99,6 +99,10 @@
 "Mod+Ctrl+Down" = { action = "window-move-to-workspace-next", repeat = false }
 "Mod+Shift+WheelUp" = { action = "workspace-previous" }
 "Mod+Shift+WheelDown" = { action = "workspace-next" }
+"Mod+WheelLeft" = { action = "layout-scroll-left" }
+"Mod+WheelRight" = { action = "layout-scroll-right" }
+"Mod+Shift+WheelLeft" = { action = "column-move-left", repeat = false }
+"Mod+Shift+WheelRight" = { action = "column-move-right", repeat = false }
 
 # Switch to workspace
 "Mod+1" = { action = "workspace-switch --index 1", repeat = false }
