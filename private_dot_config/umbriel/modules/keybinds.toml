@@ -90,6 +90,7 @@
 # ------------------------------------------------------------------------------
 # Workspaces
 "Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 "Mod+Page_Up" = { action = "workspace-previous", repeat = false }
 "Mod+Page_Down" = { action = "workspace-next", repeat = false }
 "Mod+Shift+Page_Up" = { action = "column-move-to-workspace-previous", repeat = false }
@@ -121,10 +122,22 @@
 "Mod+Shift+8" = { action = "window-move-to-workspace --index 8", repeat = false }
 "Mod+Shift+9" = { action = "window-move-to-workspace --index 9", repeat = false }
 
+# Move window to workspace without following
+"Mod+Alt+1" = { action = "window-move-to-workspace-silent --index 1", repeat = false }
+"Mod+Alt+2" = { action = "window-move-to-workspace-silent --index 2", repeat = false }
+"Mod+Alt+3" = { action = "window-move-to-workspace-silent --index 3", repeat = false }
+"Mod+Alt+4" = { action = "window-move-to-workspace-silent --index 4", repeat = false }
+"Mod+Alt+5" = { action = "window-move-to-workspace-silent --index 5", repeat = false }
+"Mod+Alt+6" = { action = "window-move-to-workspace-silent --index 6", repeat = false }
+"Mod+Alt+7" = { action = "window-move-to-workspace-silent --index 7", repeat = false }
+"Mod+Alt+8" = { action = "window-move-to-workspace-silent --index 8", repeat = false }
+"Mod+Alt+9" = { action = "window-move-to-workspace-silent --index 9", repeat = false }
+
 # ------------------------------------------------------------------------------
 # Scratchpad
 "Mod+S" = { action = "scratchpad-toggle", repeat = false }
 "Mod+Shift+S" = { action = "window-toggle-scratchpad", repeat = false }
+"Mod+Alt+S" = { action = "window-move-to-scratchpad", repeat = false }
 
 # ------------------------------------------------------------------------------
 # Screenshots
