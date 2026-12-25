@@ -9,12 +9,12 @@ aur = []
 gui_pacman = [
   "kitty",
   "firefox",
+  "bitwarden",
   "wl-clipboard",
   "ttf-cascadia-mono-nerd", "ttf-jetbrains-mono-nerd", "noto-fonts", "noto-fonts-emoji",
 ]
 gui_aur = [
   "adw-gtk-theme",
   "visual-studio-code-bin",
-  "1password",
   "v2raya-bin",
 ]
