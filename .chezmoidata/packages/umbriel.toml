@@ -10,7 +10,7 @@ pacman = [
   "pipewire", "wireplumber", "pipewire-pulse",
   "qt5-wayland", "qt6-wayland",
   "nwg-look",
-  "brightnessctl", "grim", "slurp", "cliphist",
+  "brightnessctl", "ddcutil", "grim", "slurp", "cliphist",
   "networkmanager", "bluez", "bluez-utils",
   "ark", "gvfs",
 ]

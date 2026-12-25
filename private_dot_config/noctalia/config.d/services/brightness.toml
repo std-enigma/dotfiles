@@ -2,3 +2,6 @@
 # [brightness] · [brightness.monitor.*]
 #
 # ddcutil support, minimum brightness floor, and per-monitor backend pins.
+
+[brightness]
+enable_ddcutil = true
