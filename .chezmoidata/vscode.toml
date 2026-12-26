@@ -1,0 +1,20 @@
+# VS Code extension IDs. "core" is always installed; every other key matches
+# a devGroup and is only installed when that group is selected.
+[vscode.extensions]
+core = [
+  "Catppuccin.catppuccin-vsc",
+  "Catppuccin.catppuccin-vsc-icons",
+  "usernamehw.errorlens",
+  "eamodio.gitlens",
+  "christian-kohler.path-intellisense",
+  "albert.TabOut",
+  "asvetliakov.vscode-neovim",
+]
+python = [
+  "ms-python.python",
+  "ms-python.debugpy",
+  "detachhead.basedpyright",
+  "ms-python.vscode-python-envs",
+]
+go = ["golang.Go"]
+lua = ["sumneko.lua"]

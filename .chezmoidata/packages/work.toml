@@ -15,6 +15,6 @@ gui_pacman = [
 ]
 gui_aur = [
   "adw-gtk-theme",
-  "visual-studio-code-bin",
+  "vscodium-bin",
   "v2raya-bin",
 ]

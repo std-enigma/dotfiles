@@ -1,27 +1,15 @@
 #!/usr/bin/env bash
 {{- if has "work" .profiles }}
+{{- $extensions := get .vscode.extensions "core" | default (list) }}
+{{- range .devGroups }}
+{{-   $extensions = concat $extensions (get $.vscode.extensions . | default (list)) }}
+{{- end }}
+{{- $extensions = $extensions | uniq }}
 set -euo pipefail
 
 EXTENSIONS=(
-    usernamehw.errorlens
-    eamodio.gitlens
-    christian-kohler.path-intellisense
-    albert.TabOut
-    asvetliakov.vscode-neovim
-
-{{- if has "python" .devGroups }}
-    ms-python.python
-    ms-python.debugpy
-    ms-python.vscode-pylance
-    ms-python.vscode-python-envs
-{{- end }}
-
-{{- if has "go" .devGroups }}
-    golang.Go
-{{- end }}
-
-{{- if has "lua" .devGroups }}
-    sumneko.lua
+{{- range $extensions }}
+    {{ . | quote }}
 {{- end }}
 )
 
@@ -29,14 +17,14 @@ if [ "${#EXTENSIONS[@]}" -eq 0 ]; then
     exit 0
 fi
 
-if ! command -v code > /dev/null 2>&1; then
+if ! command -v codium > /dev/null 2>&1; then
     exit 0
 fi
 
-echo ">> Installing ${#EXTENSIONS[@]} VS Code extension(s)"
+echo ">> Installing ${#EXTENSIONS[@]} VSCodium extension(s)"
 failed=0
 for ext in "${EXTENSIONS[@]}"; do
-    if output=$(code --install-extension "$ext" --force 2>&1); then
+    if output=$(codium --install-extension "$ext" --force 2>&1); then
         echo "   installed $ext"
     else
         echo "!! failed to install $ext"
