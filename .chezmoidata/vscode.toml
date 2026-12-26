@@ -15,6 +15,7 @@ python = [
   "ms-python.debugpy",
   "detachhead.basedpyright",
   "ms-python.vscode-python-envs",
+  "ms-toolsai.jupyter",
 ]
 go = ["golang.Go"]
 lua = ["sumneko.lua"]
