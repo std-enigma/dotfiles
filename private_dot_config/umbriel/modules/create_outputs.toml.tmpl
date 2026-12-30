@@ -4,7 +4,7 @@
 
 {{- $outputs := list -}}
 {{- if and (lookPath "umbriel") (lookPath "jq") }}
-  {{- $jqQuery := `[.[] | select(.enabled // true) | {name: (.name), best: (.modes | max_by([(.width * .height), .refresh_mhz]))} | {name: .name, width: .best.width, height: .best.height, hz: ((.best.refresh_mhz / 1000) | round)}]` }}
+  {{- $jqQuery := `[.[] | select(.enabled // true) | {name: (.name), best: (.modes | max_by([.refresh_mhz, (.width * .height)]))} | {name: .name, width: .best.width, height: .best.height, hz: ((.best.refresh_mhz / 1000) | round)}]` }}
   {{- $raw := output "sh" "-c" (printf "umbriel outputs --json | jq -c '%s'" $jqQuery) }}
   {{- $outputs = fromJson $raw }}
 {{- end }}
