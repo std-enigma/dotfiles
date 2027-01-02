@@ -21,7 +21,7 @@
 # Session
 "Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Alt+Ctrl+Delete" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
-"Mod+K" = { action = "keyboard-layout-next", repeat = false }
+"Mod+K" = { action = "keyboard-layout-next", allow_when_locked = true, repeat = false }
 "Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
 
 # ------------------------------------------------------------------------------
