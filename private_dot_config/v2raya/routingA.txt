@@ -1,0 +1,67 @@
+# Default routing policy: unlisted traffic goes directly
+default: direct
+
+# --- Local & Private Network Rules ---
+# Route LAN hostnames, mDNS, and internal domain names directly
+domain(geosite:private) -> direct
+# Route RFC 1918 private IP ranges (192.168.x.x, 10.x.x.x, loopback) directly
+ip(geoip:private) -> direct
+
+# --- Domestic Iranian Traffic ---
+# Route Iranian websites (.ir and domestic services) directly
+domain(geosite:category-ir) -> direct
+# Route Iranian IP addresses directly
+ip(geoip:ir) -> direct
+
+# --- Messaging, Social & Voice Platforms ---
+# Telegram messenger and VoIP
+domain(geosite:telegram) -> proxy
+# Discord voice, chat, and gateway servers
+domain(geosite:discord) -> proxy
+# WhatsApp messaging and media servers
+domain(geosite:whatsapp) -> proxy
+# Meta ecosystem (Instagram, Facebook, Threads, CDN media)
+domain(geosite:meta) -> proxy
+domain(geosite:instagram) -> proxy
+# X / Twitter
+domain(geosite:twitter) -> proxy
+# Reddit discussions and media
+domain(geosite:reddit) -> proxy
+# Pinterest media and pinning service
+domain(geosite:pinterest) -> proxy
+
+# --- Video & Audio Streaming ---
+# YouTube and Google video CDN
+domain(geosite:youtube) -> proxy
+# Twitch live streaming and chat
+domain(geosite:twitch) -> proxy
+# Spotify streaming and authentication
+domain(geosite:spotify) -> proxy
+
+# --- Gaming & Steam Tools ---
+# SteamDB (Steam game data, prices, and player stats)
+domain(steamdb.info) -> proxy
+
+# --- Wallpaper & Media Sites ---
+# Wallhaven (Wallpaper Haven)
+domain(wallhaven.cc) -> proxy
+# Wallpaper Flare
+domain(wallpaperflare.com) -> proxy
+
+# --- Google Services ---
+# Google Play Store, services, and search (helps prevent Google CAPTCHA loops)
+domain(geosite:google) -> proxy
+
+# --- AI & LLM Platforms (Sanctioned / Blocked) ---
+# OpenAI (ChatGPT API and web interface)
+domain(geosite:openai) -> proxy
+# Anthropic (Claude)
+domain(geosite:anthropic) -> proxy
+
+# --- Developer & Sanctioned Tools (Error 403 in Iran) ---
+# GitHub code hosting, releases, and raw assets
+domain(geosite:github) -> proxy
+# Medium blogging and tech articles
+domain(geosite:medium) -> proxy
+# Sanctioned developer portals (Docker, Oracle, Android, Firebase)
+domain(geosite:category-dev) -> proxy
